@@ -7,42 +7,13 @@ Spruce is a tree, this tool cleans your branches. It is a [pune](https://wiki.ls
 
 ## Usage
 
+Run from a repo, with no args, for the simplest usage. Consult `-h` or `--help` for full options.
+
 ```shell
-git-spruce 0.0.0-dev
-Removes branches that have been merged to the configured merge base branch.
-
-By default the merge base branch is 'main' or 'master' (both are supported).
-
-In global '$HOME/.git-spruce.yaml' or local to your project '.git-spruce.yaml' you can configure the following:
-
-ignore_branches: An array of branches to never remove. Defaults to develop, main and master.
-merge_base: The merge base we're checking against to see what's merged. In a usual git-flow workflow this will be develop. The default here is 'main'.
-origin: The remote to check against. Defaults to 'origin'.
-squash_merged: Also remove branches whose changes were squash-merged into the merge base (detected by matching the branch diff against commits on the base). Defaults to false. Can also be enabled with --squash / -s.
-gone: Also remove branches flagged [gone] in 'git branch -vv', whose remote-tracking ref no longer exists. Gone branches are removed without the merged check, since the upstream has already discarded them. Defaults to false. Can also be enabled with --gone / -g.
-
-For the merge_base, 'main' and 'master' branches are treated as synonyms to handle the scenario where both conventions are in use.
-
-You can override the global config on a per repository basis by adding a .git-spruce.yaml configuration file to each repo.
-
-The deletion action is destructive, so it's interactive, prompting for confirmation for every deletion.
-
-If you mess up you can probably recover a deleted branch from git reflog.
-
-Usage:
-  git-spruce [flags]
-
-Flags:
-      --config string   config file (default is $HOME/.git-spruce.yaml)
-  -f, --force           Runs git branch -D on detected branches.
-  -g, --gone            Also removes branches flagged [gone] (their remote-tracking ref no longer exists).
-  -h, --help            help for git-spruce
-  -p, --prune           Runs prune when fetching.
-      --repo string     Path of the git repository to spruce.
-  -s, --squash          Also removes branches that were squash-merged into the merge base.
-  -v, --version         version for git-spruce
-  -y, --yes-all         No confirmation for each branch, removes all detected branches.
+git-spruce
 ```
+
+## Installation
 
 Clone the repo to wherever you want, and build it:
 
@@ -55,6 +26,8 @@ Add an alias:
 ```shell
 $ alias 'git-spruce'='/path/to/git-spruce/dist/git-spruce'
 ```
+
+Or grab a binary from the [latest release](https://github.com/bencromwell/git-spruce/releases/latest).
 
 It runs contextual to the current working directory and prompts for each branch to potentially remove.
 
